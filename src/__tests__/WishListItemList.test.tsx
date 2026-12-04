@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach, type Mock } from 'vitest';
 import userEvent from '@testing-library/user-event';
 import { Routes, Route } from 'react-router-dom';
 import { act } from 'react';
-import { customRender as render, screen, waitFor } from '../test/render';
+import { customRender as render, screen, waitFor, within } from '../test/render';
 import '../../src/i18n';
 import { WishListItemList } from '@components/WishListItemList';
 import SEOHead from '@components/SEOHead';
@@ -426,6 +426,24 @@ describe('WishListItemList - EXAMPLE_SEO title override', () => {
     (getWishlistById as Mock).mockResolvedValueOnce(null);
     renderAt('/ua/wishlist/st-nicholas-list-ua');
     expect(await screen.findByText(/Це приклад вішліста на Миколая для дитини 6-9 років/)).toBeInTheDocument();
+  });
+
+  it('lets a signed-out guest try the birthday demo without saving a reservation', async () => {
+    vi.mocked(useAuth).mockReturnValue({ user: null, isAdmin: false });
+    vi.mocked(getWishlistById).mockResolvedValue(null);
+    renderAt('/ua/wishlist/birthday-list-ua');
+    const user = userEvent.setup();
+
+    expect(await screen.findByText(/Спробуйте забронювати подарунок без акаунта/)).toHaveTextContent(
+      'зникає після перезавантаження сторінки',
+    );
+    const gift = screen.getByRole('button', { name: /Kindle Paperwhite/ });
+    await user.click(gift);
+    await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Так' }));
+
+    await waitFor(() => expect(within(gift).getByRole('checkbox')).toBeChecked());
+    expect(toggleGiftClaimStatus).not.toHaveBeenCalled();
+    expect(signIn).not.toHaveBeenCalled();
   });
 
   it('hides the example intro from admins editing a demo', async () => {

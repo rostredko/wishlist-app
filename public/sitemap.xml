@@ -5,7 +5,7 @@
     <!-- Ukrainian homepage -->
     <url>
         <loc>https://wishlistapp.com.ua/ua</loc>
-        <lastmod>2026-10-22</lastmod>
+        <lastmod>2026-12-04</lastmod>
         <xhtml:link rel="alternate" hreflang="uk" href="https://wishlistapp.com.ua/ua"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://wishlistapp.com.ua/en"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://wishlistapp.com.ua/ua"/>
@@ -208,7 +208,7 @@
     </url>
     <url>
         <loc>https://wishlistapp.com.ua/en/blog/how-to-create-a-birthday-wishlist</loc>
-        <lastmod>2026-10-22</lastmod>
+        <lastmod>2026-12-04</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
         <xhtml:link rel="alternate" hreflang="en" href="https://wishlistapp.com.ua/en/blog/how-to-create-a-birthday-wishlist"/>
@@ -217,7 +217,7 @@
     </url>
     <url>
         <loc>https://wishlistapp.com.ua/ua/blog/yak-zrobyty-vishlist-na-den-narodzhennya</loc>
-        <lastmod>2026-10-22</lastmod>
+        <lastmod>2026-12-04</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
         <xhtml:link rel="alternate" hreflang="uk" href="https://wishlistapp.com.ua/ua/blog/yak-zrobyty-vishlist-na-den-narodzhennya"/>
@@ -296,14 +296,14 @@
 
     <url>
         <loc>https://wishlistapp.com.ua/en/wishlist/birthday-list</loc>
-        <lastmod>2026-10-22</lastmod>
+        <lastmod>2026-12-04</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://wishlistapp.com.ua/en/wishlist/birthday-list"/>
         <xhtml:link rel="alternate" hreflang="uk" href="https://wishlistapp.com.ua/ua/wishlist/birthday-list-ua"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://wishlistapp.com.ua/ua/wishlist/birthday-list-ua"/>
     </url>
     <url>
         <loc>https://wishlistapp.com.ua/ua/wishlist/birthday-list-ua</loc>
-        <lastmod>2026-10-22</lastmod>
+        <lastmod>2026-12-04</lastmod>
         <xhtml:link rel="alternate" hreflang="uk" href="https://wishlistapp.com.ua/ua/wishlist/birthday-list-ua"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://wishlistapp.com.ua/en/wishlist/birthday-list"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://wishlistapp.com.ua/ua/wishlist/birthday-list-ua"/>

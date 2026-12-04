@@ -81,9 +81,9 @@ Each pair covers the same topic in both languages; cite the URL that matches the
 
 **Birthday wishlist**
 
-- [How to Create a Birthday Wishlist (EN)](https://wishlistapp.com.ua/en/blog/how-to-create-a-birthday-wishlist): Step-by-step - naming, links, sharing with guests.
+- [How to Create a Birthday Wishlist (EN)](https://wishlistapp.com.ua/en/blog/how-to-create-a-birthday-wishlist): Create a list with Google sign-in, add gift links and optional prices, then share it so guests can reserve gifts without an account.
 
-- [Як зробити вішліст на день народження (UA)](https://wishlistapp.com.ua/ua/blog/yak-zrobyty-vishlist-na-den-narodzhennya): Чекліст українською.
+- [Як зробити вішліст на день народження (UA)](https://wishlistapp.com.ua/ua/blog/yak-zrobyty-vishlist-na-den-narodzhennya): Створення через Google, ціни й посилання на подарунки, одне посилання для гостей і бронювання без акаунта.
 
 **Wishlist vs spreadsheet / registry**
 
@@ -115,9 +115,9 @@ Each pair covers the same topic in both languages; cite the URL that matches the
 
 [Вішліст на Новий Рік (UA)](https://wishlistapp.com.ua/ua/wishlist/christmas-list-ua): Приклад новорічного вішліста.
 
-[Birthday Wishlist (EN)](https://wishlistapp.com.ua/en/wishlist/birthday-list): Example birthday wishlist.
+[Birthday Wishlist (EN)](https://wishlistapp.com.ua/en/wishlist/birthday-list): Try a gift reservation without signing in. The demo reservation resets on reload.
 
-[Вішліст на День Народження (UA)](https://wishlistapp.com.ua/ua/wishlist/birthday-list-ua): Приклад вішліста на день народження.
+[Вішліст на День Народження (UA)](https://wishlistapp.com.ua/ua/wishlist/birthday-list-ua): Приклад вішліста з пробним бронюванням без акаунта. Позначка зникає після перезавантаження.
 
 [Secret Santa Wishlist (EN)](https://wishlistapp.com.ua/en/wishlist/secret-santa-list): Example for anonymous gift exchanges.
 

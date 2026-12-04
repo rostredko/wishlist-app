@@ -4,6 +4,7 @@ import type { Plugin } from 'vite';
 
 import { BLOG_SLUG_PAIRS, resolveBlogAlternates } from '../src/constants/blogArticles';
 import {
+  BIRTHDAY_DEMO_PATHS,
   DEMO_ITEMS,
   DEMO_WISHLISTS,
   EXAMPLE_SEO,
@@ -206,7 +207,9 @@ export function buildRoutes(root: string, renderArticle: ArticleRenderer): Prere
       heroHtml: [
         `<h1 class="shell-h1">${esc(heroH1)}</h1>`,
         `<p>${esc(req(home, 'heroH2', `${source}/home.json`))}</p>`,
-        '<div class="shell-btn"></div>',
+        lang === 'ua'
+          ? `<p><a href="${BIRTHDAY_DEMO_PATHS.ua}">${esc(req(home, 'heroDemoLink', `${source}/home.json`))}</a></p>`
+          : '<div class="shell-btn"></div>',
         faqHtml(req(home, 'faqTitle', `${source}/home.json`), faq),
       ].join('\n                '),
       h1: heroH1,

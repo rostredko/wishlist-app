@@ -1,6 +1,48 @@
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { flushEventQueue, getAnalyticsPage, trackEvent, trackPageView } from '@utils/analytics';
 import { BLOG_SLUG_PAIRS } from '@constants/blogArticles';
+
+describe('landing-page analytics configuration', () => {
+  const shell = readFileSync('index.html', 'utf8');
+  const bootstrap = [...shell.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+    .find(([, script]) => script.includes("gtag('config'"))?.[1] ?? '';
+
+  function runBootstrap(path: string, referrer = '') {
+    const location = new URL(path, 'https://wishlistapp.com.ua');
+    const browser = { location, dataLayer: [] as ArrayLike<unknown>[] };
+    runInNewContext(bootstrap, { window: browser, document: { referrer }, URL, URLSearchParams });
+    const config = browser.dataLayer.map(args => Array.from(args)).find(args => args[0] === 'config');
+    expect(config).toBeDefined();
+    return config?.[2];
+  }
+
+  it('preserves ChatGPT attribution when the landing link has a tag but no referrer', () => {
+    const config = runBootstrap('/en/wishlist/private-list?utm_source=chatgpt.com&utm_medium=private-medium&email=private@example.test');
+    expect(config).toMatchObject({
+      send_page_view: false,
+      page_location: 'https://wishlistapp.com.ua/en',
+      page_referrer: '',
+      campaign_source: 'chatgpt.com',
+      campaign_medium: 'ai-assistant',
+    });
+    expect(JSON.stringify(config)).not.toMatch(/private-list|private-medium|private@example|\?utm_/);
+  });
+
+  it.each([
+    ['/?utm_source=chatgpt.com', 'https://chatgpt.com/private-conversation', 'https://chatgpt.com'],
+    ['/ua?utm_source=chatgpt.com', 'https://www.google.com/search?q=private', 'https://www.google.com'],
+    ['/ua?utm_source=chatgpt.com.example.test&utm_medium=ai-assistant', '', ''],
+    ['/ua?utm_source=private@example.test', '', ''],
+    ['/ua', '', ''],
+  ])('leaves existing attribution in place for %s with referrer %s', (path, referrer, origin) => {
+    const config = runBootstrap(path, referrer);
+    expect(config).toMatchObject({ page_location: 'https://wishlistapp.com.ua/ua', page_referrer: origin });
+    expect(config).not.toHaveProperty('campaign_source');
+    expect(config).not.toHaveProperty('campaign_medium');
+  });
+});
 
 beforeEach(async () => {
   window.gtag = vi.fn();

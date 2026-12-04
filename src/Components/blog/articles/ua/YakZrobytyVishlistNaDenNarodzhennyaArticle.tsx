@@ -14,7 +14,8 @@ import TableRow from '@mui/material/TableRow';
 import { useTranslation } from 'react-i18next';
 
 import SEOHead from '@components/SEOHead';
-import { resolveBlogAlternates } from '@constants/blogArticles';
+import { BIRTHDAY_GUIDE_UPDATED, resolveBlogAlternates } from '@constants/blogArticles';
+import { BIRTHDAY_DEMO_PATHS } from '@constants/exampleWishlists';
 import type { BlogArticleProps } from '@components/blog/blogArticleTypes';
 import { BlogArticleFooter } from '@components/blog/BlogArticleFooter';
 
@@ -31,7 +32,7 @@ export default function YakZrobytyVishlistNaDenNarodzhennyaArticle({ origin, rou
       <SEOHead
         lang="uk"
         title="Як зробити вішліст на день народження - 4 кроки | WishList App"
-        description="Я проєктував WishList App саме для ДН. Ось мій 4-кроковий метод: чітка назва, реальні посилання, опис із деталями і анонімне бронювання."
+        description="Створіть вішліст на день народження, додайте подарунки з цінами й надішліть одне посилання. Гості бронюють без акаунта. Спробуйте на демо."
         canonical={canonicalUrl}
         alternates={alternates}
         keywords="як зробити вішліст на день народження, вішліст день народження, список бажань дн, список подарунків онлайн, зробити вішліст"
@@ -39,16 +40,16 @@ export default function YakZrobytyVishlistNaDenNarodzhennyaArticle({ origin, rou
           article: {
             headline: 'Як зробити вішліст на день народження - метод, яким користуюся сам',
             datePublished: '2026-04-15',
-            dateModified: '2026-04-15',
+            dateModified: BIRTHDAY_GUIDE_UPDATED,
           },
           howTo: {
             name: 'Зробити вішліст на день народження',
             description: 'Чотири кроки: назва з роком, товари з посиланнями і описом, одне повідомлення в чат, пояснення про бронювання.',
             steps: [
               { text: 'Дайте назву з роком або віком - наприклад, «День народження 2026». Гості одразу розуміють контекст.' },
-              { text: 'Додайте кожен товар з реальним посиланням і описом. В описі можна вказати орієнтовну ціну, колір, модель - окремого поля для ціни немає, але вільний текст підходить для цього.' },
+              { text: tb('birthdayGuide.priceStep') },
               { text: 'Підготуйте одне коротке повідомлення з лінком на вішліст і надішліть у той чат де збираються гості.' },
-              { text: 'Поясніть гостям що можна анонімно забронювати подарунок - вони побачать що вже зайнято, ти не побачиш хто купив.' },
+              { text: tb('birthdayGuide.reservationStep') },
             ],
           },
           breadcrumbs: [
@@ -64,11 +65,12 @@ export default function YakZrobytyVishlistNaDenNarodzhennyaArticle({ origin, rou
           <Typography variant="h1" sx={{ fontWeight: 800, fontSize: { xs: 26, md: 34 }, mb: 2 }}>
             Як зробити вішліст на день народження - метод, яким користуюся сам
           </Typography>
-          <Typography variant="body1" sx={{ mb: 3, color: 'text.secondary' }}>
-            День народження - це сценарій номер один у WishList App. Я бачив багато списків, які «вмирали»:
-            посилання загубилося в чаті, товари були без URL, ніхто не знав що вже куплено. Ось
-            чотири кроки, які я виробив для себе і закладав у логіку сервісу.
+          <Typography variant="body1" sx={{ mb: 2, color: 'text.secondary' }}>
+            {tb('birthdayGuide.intro')}
           </Typography>
+          <Button component={RouterLink} to={BIRTHDAY_DEMO_PATHS[routeLang]} variant="outlined" sx={{ mb: 4 }}>
+            {tb('birthdayGuide.demoLink')}
+          </Button>
 
           <Stack spacing={4}>
             <section>
@@ -89,10 +91,7 @@ export default function YakZrobytyVishlistNaDenNarodzhennyaArticle({ origin, rou
                 2. Кожен товар - реальне посилання і опис
               </Typography>
               <Typography variant="body1" sx={{ mb: 2 }}>
-                Товар без посилання - це загадка для гостя. Він не знає де купити, яка точно модель,
-                який колір. Я завжди додаю посилання навіть якщо «і так зрозуміло». В полі «Опис»
-                пишу що важливо: орієнтовну ціну, колір, розмір. Окремого поля для ціни немає -
-                але вільний текст дозволяє написати все що потрібно.
+                {tb('birthdayGuide.priceStep')}
               </Typography>
 
               <Typography variant="h6" component="h3" sx={{ fontWeight: 600, fontSize: 18, mb: 1, mt: 2 }}>
@@ -108,10 +107,7 @@ export default function YakZrobytyVishlistNaDenNarodzhennyaArticle({ origin, rou
                 4. Поясни гостям про анонімне бронювання
               </Typography>
               <Typography variant="body1" sx={{ mb: 2 }}>
-                Це не очевидно для людей, які вперше бачать вішліст. Треба коротко пояснити:
-                кожен може натиснути «Забронювати» на тому, що планує купити. Інші побачать що
-                ця позиція вже зайнята. Власник вішліста не бачить хто саме забронював - сюрприз
-                залишається сюрпризом.
+                {tb('birthdayGuide.reservationStep')}
               </Typography>
             </section>
 
@@ -222,18 +218,9 @@ export default function YakZrobytyVishlistNaDenNarodzhennyaArticle({ origin, rou
             </section>
 
             <section>
-              <Typography variant="body1" sx={{ mb: 2 }}>
-                Хочеш подивитися як це виглядає -{' '}
-                <RouterLink to={`/${routeLang}/wishlist/birthday-list-ua`}>
-                  ось демо-вішліст на день народження
-                </RouterLink>
-                .
-              </Typography>
-              <Box sx={{ mt: 2 }}>
-                <Button component={RouterLink} to={`/${routeLang}`} state={{ creationSource: 'blog' }} variant="contained" size="large">
-                  {th('createBtn')}
-                </Button>
-              </Box>
+              <Button component={RouterLink} to={`/${routeLang}`} state={{ creationSource: 'blog' }} variant="contained" size="large">
+                {th('createBtn')}
+              </Button>
             </section>
 
             <section>
@@ -251,7 +238,7 @@ export default function YakZrobytyVishlistNaDenNarodzhennyaArticle({ origin, rou
             </section>
           </Stack>
 
-          <BlogArticleFooter routeLang={routeLang} date="2026-04-15" />
+          <BlogArticleFooter routeLang={routeLang} date={BIRTHDAY_GUIDE_UPDATED} />
         </Container>
       </Box>
     </>

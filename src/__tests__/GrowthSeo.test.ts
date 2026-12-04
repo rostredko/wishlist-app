@@ -54,6 +54,42 @@ describe('growth SEO policy', () => {
     expect(home.faq[0].q).toBe('Що таке вішліст?');
     expect(home.faq[0].a.startsWith(UA_DEFINITION)).toBe(true);
   });
+
+  it('ships the Ukrainian birthday demo link inside the homepage hero before the FAQ', () => {
+    const doc = parse(page('/ua'));
+    const hero = doc.querySelector('.shell-hero');
+    const link = hero?.querySelector('a[href="/ua/wishlist/birthday-list-ua"]');
+
+    expect(hero?.querySelector('p')?.textContent).toContain('Друзі бронюють подарунки без акаунта');
+    expect(link?.textContent).toBe('Подивитися приклад вішліста');
+    expect(link?.compareDocumentPosition(hero!.querySelector('h2')!)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(parse(page('/en')).querySelector('a[href="/en/wishlist/birthday-list"]')).toBeNull();
+  });
+
+  it.each([
+    {
+      guide: '/ua/blog/yak-zrobyty-vishlist-na-den-narodzhennya', demo: '/ua/wishlist/birthday-list-ua',
+      demoLink: 'Спробувати бронювання в демо', price: /ціну й валюту/, reset: /після перезавантаження сторінки/,
+      guest: /бронюють подарунки без акаунта/, oldPrice: /Окремого поля для ціни немає/i,
+    },
+    {
+      guide: '/en/blog/how-to-create-a-birthday-wishlist', demo: '/en/wishlist/birthday-list',
+      demoLink: 'Try reserving a gift in the demo', price: /price and currency/, reset: /when you reload the page/,
+      guest: /reserve a gift without an account/, oldPrice: /no dedicated price field/i,
+    },
+  ])('ships the updated birthday guide and demo at $guide', ({ guide, demo, demoLink, price, reset, guest, oldPrice }) => {
+    const article = parse(page(guide)).querySelector('.shell-hero')!;
+    const link = article.querySelector(`a[href="${demo}"]`);
+    const demoBody = parse(page(demo)).querySelector('.shell-hero');
+
+    expect(article.querySelector('p')?.textContent).toMatch(guest);
+    expect(link?.textContent).toBe(demoLink);
+    expect(link?.compareDocumentPosition(article.querySelector('h2')!)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(article.textContent).toMatch(price);
+    expect(article.textContent).not.toMatch(oldPrice);
+    expect(article.textContent).toContain('2026-12-04');
+    expect(demoBody?.querySelector('p')?.textContent).toMatch(reset);
+  });
   it('reuses the FAQ definition in the UA how-to article', () => {
     expect(textOf(renderArticleHtml('ua', 'yak-zrobyty-vishlist'))).toContain(UA_DEFINITION);
   });

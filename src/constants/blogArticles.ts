@@ -19,6 +19,7 @@ export type BlogRouteLang = 'ua' | 'en';
 export type BlogSlugPair = (typeof BLOG_SLUG_PAIRS)[number];
 
 export const BLOG_LAST_UPDATED = '2026-10-09';
+export const BIRTHDAY_GUIDE_UPDATED = '2026-12-04';
 
 export function resolveBlogAlternates(
   origin: string,

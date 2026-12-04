@@ -91,6 +91,12 @@
     "draw": "Name drawing",
     "creator": "Authors sign in; guests can view and reserve without an account."
   },
+  "birthdayGuide": {
+    "intro": "To make a birthday wishlist in WishList App, sign in with Google, add your gifts, and send guests one link. Anyone with the link can open the list and reserve a gift without an account. Other guests can see which gifts are already taken.",
+    "demoLink": "Try reserving a gift in the demo",
+    "priceStep": "Paste a direct product link so guests can find the right item. Add the colour, size, or model to the description. If a budget would help, use the optional price and currency fields to show an estimate.",
+    "reservationStep": "Tell guests they can pick an item on the list and confirm the reservation without an account. Other guests can see that the gift is taken. As the list owner, you can see which gifts are reserved, while the guest’s identity stays anonymous."
+  },
   "articles": {
     "chatgpt-gift-ideas": {
       "title": "ChatGPT Gift Ideas: From AI Suggestions to a Wishlist | WishList App",

@@ -14,7 +14,8 @@ import TableRow from '@mui/material/TableRow';
 import { useTranslation } from 'react-i18next';
 
 import SEOHead from '@components/SEOHead';
-import { resolveBlogAlternates } from '@constants/blogArticles';
+import { BIRTHDAY_GUIDE_UPDATED, resolveBlogAlternates } from '@constants/blogArticles';
+import { BIRTHDAY_DEMO_PATHS } from '@constants/exampleWishlists';
 import type { BlogArticleProps } from '@components/blog/blogArticleTypes';
 import { BlogArticleFooter } from '@components/blog/BlogArticleFooter';
 
@@ -31,7 +32,7 @@ export default function HowToCreateBirthdayWishlistArticle({ origin, routeLang }
       <SEOHead
         lang="en"
         title="How to Create a Birthday Wishlist - The 4-Step Method | WishList App Blog"
-        description="I designed WishList App for birthday gift lists. Here is the 4-step method I use: clear title, real links, a description with price range, and anonymous claiming."
+        description="Make a birthday wishlist with gift links and optional prices. Share one link so guests can reserve gifts without an account. Try it in the demo."
         canonical={canonicalUrl}
         alternates={alternates}
         keywords="how to create birthday wishlist, birthday wishlist, birthday gift list online, make birthday wish list"
@@ -39,16 +40,16 @@ export default function HowToCreateBirthdayWishlistArticle({ origin, routeLang }
           article: {
             headline: 'How to Create a Birthday Wishlist - The 4-Step Method',
             datePublished: '2026-04-15',
-            dateModified: '2026-04-15',
+            dateModified: BIRTHDAY_GUIDE_UPDATED,
           },
           howTo: {
             name: 'Create a birthday wishlist',
             description: 'A 4-step method for a birthday wishlist that actually gets used.',
             steps: [
               { text: 'Pick a clear title that includes the year or occasion so guests immediately know what they are looking at.' },
-              { text: 'Add items with real URLs and an optional description - you can include the price range, specific color, or model so guests know exactly what to buy.' },
+              { text: tb('birthdayGuide.priceStep') },
               { text: 'Write a single one-line message with the wishlist link and drop it in the group chat you already use.' },
-              { text: 'Tell guests they can claim an item anonymously - this prevents duplicate gifts and protects the surprise.' },
+              { text: tb('birthdayGuide.reservationStep') },
             ],
           },
           breadcrumbs: [
@@ -64,12 +65,12 @@ export default function HowToCreateBirthdayWishlistArticle({ origin, routeLang }
           <Typography variant="h1" sx={{ fontWeight: 800, fontSize: { xs: 26, md: 34 }, mb: 2 }}>
             How to create a birthday wishlist - the method I actually use
           </Typography>
-          <Typography variant="body1" sx={{ mb: 3, color: 'text.secondary' }}>
-            Birthday gifting is the number one use case I designed WishList App for. I have watched
-            too many lists die because the link got buried in a chat thread, items had no URLs, or
-            nobody knew whether someone else had already bought something. The method below solves
-            all three problems.
+          <Typography variant="body1" sx={{ mb: 2, color: 'text.secondary' }}>
+            {tb('birthdayGuide.intro')}
           </Typography>
+          <Button component={RouterLink} to={BIRTHDAY_DEMO_PATHS[routeLang]} variant="outlined" sx={{ mb: 4 }}>
+            {tb('birthdayGuide.demoLink')}
+          </Button>
 
           <Stack spacing={4}>
             <section>
@@ -91,11 +92,7 @@ export default function HowToCreateBirthdayWishlistArticle({ origin, routeLang }
                 Step 2 - Add items with real URLs and a description
               </Typography>
               <Typography variant="body1" sx={{ mb: 2 }}>
-                The URL is what makes the list actually work. Without it, guests are guessing which
-                version of a product you meant - wrong color, wrong size, wrong model. Paste the
-                direct product page link. If price matters for your crowd, write something like
-                &quot;~$30&quot; in the item description - there is no dedicated price field, just a free-text
-                description where you can add any context you want.
+                {tb('birthdayGuide.priceStep')}
               </Typography>
 
               <Typography variant="h6" component="h3" sx={{ fontWeight: 600, fontSize: 18, mb: 1, mt: 2 }}>
@@ -112,10 +109,7 @@ export default function HowToCreateBirthdayWishlistArticle({ origin, routeLang }
                 Step 4 - Tell guests they can claim
               </Typography>
               <Typography variant="body1" sx={{ mb: 2 }}>
-                The claiming feature is the most underused part of any wishlist app. Guests can tap
-                an item to mark it as &quot;I&apos;m buying this&quot; - anonymously, so you never see who
-                picked what. This one feature eliminates duplicate gifts. I always mention it
-                explicitly in my share message because people do not discover it on their own.
+                {tb('birthdayGuide.reservationStep')}
               </Typography>
             </section>
 
@@ -229,16 +223,10 @@ export default function HowToCreateBirthdayWishlistArticle({ origin, routeLang }
             </section>
 
             <section>
-              <Typography variant="body1" sx={{ mb: 2 }}>
-                You can see what a finished birthday wishlist looks like in practice:{' '}
-                <RouterLink to={`/${routeLang}/wishlist/birthday-list`}>
-                  birthday wishlist example
-                </RouterLink>
-                .
-              </Typography>
               <Button
                 component={RouterLink}
-                to={`/${routeLang}/wishlist/birthday-list`}
+                to={`/${routeLang}`}
+                state={{ creationSource: 'blog' }}
                 variant="contained"
                 size="large"
               >
@@ -265,7 +253,7 @@ export default function HowToCreateBirthdayWishlistArticle({ origin, routeLang }
             </section>
           </Stack>
 
-          <BlogArticleFooter routeLang={routeLang} date="2026-04-15" />
+          <BlogArticleFooter routeLang={routeLang} date={BIRTHDAY_GUIDE_UPDATED} />
         </Container>
       </Box>
     </>

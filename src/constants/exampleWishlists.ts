@@ -1,6 +1,11 @@
 import type { WishList } from '@models/WishList';
 import type { WishListItem } from '@models/WishListItem';
 
+export const BIRTHDAY_DEMO_PATHS = {
+  ua: '/ua/wishlist/birthday-list-ua',
+  en: '/en/wishlist/birthday-list',
+} as const;
+
 /** Fallback wishlists when Firestore has no document (demo / SEO examples). */
 export const DEMO_WISHLISTS: Record<string, Partial<WishList>> = {
   'christmas-list': {

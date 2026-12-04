@@ -33,6 +33,18 @@ beforeEach(() => {
 });
 
 describe('HomePage', () => {
+  it('lets a guest find the Ukrainian birthday demo next to the no-account reservation message', () => {
+    authState.user = null;
+    render(<HomePage lang="ua" />);
+
+    const hero = screen.getByRole('heading', { level: 1 }).closest('.hero');
+    expect(hero).toHaveTextContent('Друзі бронюють подарунки без акаунта');
+    expect(screen.getByRole('link', { name: 'Подивитися приклад вішліста' })).toHaveAttribute(
+      'href', '/ua/wishlist/birthday-list-ua',
+    );
+    expect(hero).toContainElement(screen.getByRole('link', { name: 'Подивитися приклад вішліста' }));
+  });
+
   it('does not start a subscription if the user signs out while the data module is loading', async () => {
     const { rerender } = render(<HomePage lang="en" />);
     authState.user = null;
